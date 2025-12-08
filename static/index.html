@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1A2B 猜數字遊戲</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 遊戲標題 -->
+        <header class="game-header">
+            <h1>1A2B 猜數字遊戲</h1>
+            <p class="game-description">猜出 4 個不重複的數字（0-9）</p>
+        </header>
+
+        <!-- 資訊區域 -->
+        <div class="info-section">
+            <!-- 計時區 -->
+            <div class="info-box timer-box">
+                <h3>⏱️ 計時</h3>
+                <div class="timer-display" id="timer">00:00</div>
+            </div>
+
+            <!-- 成績區 -->
+            <div class="info-box score-box">
+                <h3>🏆 最佳成績</h3>
+                <div class="score-item">
+                    <span class="score-label">最少次數：</span>
+                    <span class="score-value" id="min-attempts">--</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">最快時間：</span>
+                    <span class="score-value" id="fastest-time">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 輸入區 -->
+        <div class="input-section">
+            <div class="input-boxes">
+                <input type="text" class="digit-input" id="digit-0" maxlength="1" data-index="0">
+                <input type="text" class="digit-input" id="digit-1" maxlength="1" data-index="1">
+                <input type="text" class="digit-input" id="digit-2" maxlength="1" data-index="2">
+                <input type="text" class="digit-input" id="digit-3" maxlength="1" data-index="3">
+            </div>
+            <div class="input-hint" id="input-hint">請輸入 4 個不重複的數字</div>
+            <div class="error-message" id="error-message"></div>
+        </div>
+
+        <!-- 歷史區 -->
+        <div class="history-section">
+            <h3>📝 猜測歷史</h3>
+            <div class="history-list" id="history-list">
+                <div class="history-empty">尚無猜測記錄</div>
+            </div>
+        </div>
+
+        <!-- 新遊戲按鈕 -->
+        <div class="button-section">
+            <button class="new-game-btn" id="new-game-btn">🎮 開始新遊戲</button>
+        </div>
+
+        <!-- 遊戲結果訊息 -->
+        <div class="game-message" id="game-message"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+

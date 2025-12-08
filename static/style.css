@@ -1,0 +1,385 @@
+/* 1A2B 猜數字遊戲樣式 - 日本秋天楓葉色調 */
+
+:root {
+    /* 楓葉色調 */
+    --maple-red: #D4543C;
+    --maple-orange: #F2A74B;
+    --deep-brown: #8B4513;
+    --light-yellow: #F4E4C1;
+    --bg-cream: #FFF8F0;
+    
+    /* A/B 顯示顏色 */
+    --color-a: #D4543C;
+    --color-b: #F2A74B;
+    
+    /* 其他顏色 */
+    --text-dark: #3E2723;
+    --border-color: #D7CCC8;
+    --shadow: rgba(139, 69, 19, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+    background: 
+        /* 楓葉圖案層 */
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><g opacity="0.08"><path d="M100 40 L105 60 L120 50 L110 70 L130 75 L110 80 L115 100 L100 85 L85 100 L90 80 L70 75 L90 70 L80 50 L95 60 Z" fill="%23D4543C"/><path d="M50 120 L53 133 L63 126 L57 140 L70 143 L57 147 L60 160 L50 150 L40 160 L43 147 L30 143 L43 140 L37 126 L47 133 Z" fill="%23F2A74B"/><path d="M150 150 L153 163 L163 156 L157 170 L170 173 L157 177 L160 190 L150 180 L140 190 L143 177 L130 173 L143 170 L137 156 L147 163 Z" fill="%23D4543C" opacity="0.7"/></g></svg>') repeat,
+        /* 漸層背景層 */
+        linear-gradient(135deg, var(--bg-cream) 0%, var(--light-yellow) 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-dark);
+    background-attachment: fixed;
+    animation: floatMaple 60s ease-in-out infinite;
+}
+
+@keyframes floatMaple {
+    0%, 100% {
+        background-position: 0 0, 0 0;
+    }
+    50% {
+        background-position: 100px 100px, 0 0;
+    }
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px var(--shadow);
+    padding: 30px;
+}
+
+/* 標題區 */
+.game-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid var(--maple-orange);
+}
+
+.game-header h1 {
+    font-size: 2.5rem;
+    color: var(--maple-red);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px var(--shadow);
+}
+
+.game-description {
+    color: var(--deep-brown);
+    font-size: 1rem;
+}
+
+/* 資訊區 */
+.info-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.info-box {
+    background: var(--light-yellow);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid var(--maple-orange);
+}
+
+.info-box h3 {
+    font-size: 1.1rem;
+    color: var(--deep-brown);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--maple-red);
+    text-align: center;
+    font-family: 'Courier New', monospace;
+}
+
+.score-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.score-label {
+    color: var(--deep-brown);
+}
+
+.score-value {
+    font-weight: bold;
+    color: var(--maple-red);
+}
+
+/* 輸入區 */
+.input-section {
+    margin-bottom: 30px;
+}
+
+.input-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.digit-input {
+    width: 70px;
+    height: 80px;
+    font-size: 2.5rem;
+    text-align: center;
+    border: 3px solid var(--maple-orange);
+    border-radius: 12px;
+    background: white;
+    color: var(--maple-red);
+    font-weight: bold;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.digit-input:focus {
+    border-color: var(--maple-red);
+    box-shadow: 0 0 0 3px rgba(212, 84, 60, 0.2);
+    transform: scale(1.05);
+}
+
+.digit-input.error {
+    border-color: #e74c3c;
+    background: #ffe6e6;
+}
+
+.input-hint {
+    text-align: center;
+    color: var(--deep-brown);
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.error-message {
+    text-align: center;
+    color: #e74c3c;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    min-height: 20px;
+    font-weight: bold;
+}
+
+/* 歷史區 */
+.history-section {
+    margin-bottom: 30px;
+}
+
+.history-section h3 {
+    font-size: 1.3rem;
+    color: var(--maple-red);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.history-list {
+    background: var(--bg-cream);
+    border-radius: 12px;
+    padding: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.history-empty {
+    text-align: center;
+    color: var(--deep-brown);
+    opacity: 0.6;
+    padding: 20px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid var(--maple-orange);
+    box-shadow: 0 2px 5px var(--shadow);
+}
+
+.history-item:last-child {
+    margin-bottom: 0;
+}
+
+.history-guess {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--deep-brown);
+    letter-spacing: 3px;
+}
+
+.history-result {
+    display: flex;
+    gap: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.result-a {
+    color: var(--color-a);
+}
+
+.result-b {
+    color: var(--color-b);
+}
+
+/* 按鈕區 */
+.button-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.new-game-btn {
+    background: var(--maple-red);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 84, 60, 0.3);
+}
+
+.new-game-btn:hover {
+    background: var(--deep-brown);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 84, 60, 0.4);
+}
+
+.new-game-btn:active {
+    transform: translateY(0);
+}
+
+/* 遊戲訊息 */
+.game-message {
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 20px;
+    display: none;
+}
+
+.game-message.success {
+    display: block;
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+    border: 2px solid #28a745;
+}
+
+.game-message.failure {
+    display: block;
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    color: #721c24;
+    border: 2px solid #dc3545;
+}
+
+.game-message.info {
+    display: block;
+    background: linear-gradient(135deg, var(--light-yellow), var(--maple-orange));
+    color: var(--deep-brown);
+    border: 2px solid var(--maple-red);
+}
+
+/* 響應式設計 */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .game-header h1 {
+        font-size: 2rem;
+    }
+
+    .info-section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .digit-input {
+        width: 60px;
+        height: 70px;
+        font-size: 2rem;
+    }
+
+    .input-boxes {
+        gap: 10px;
+    }
+
+    .timer-display {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .game-header h1 {
+        font-size: 1.7rem;
+    }
+
+    .digit-input {
+        width: 50px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+
+    .input-boxes {
+        gap: 8px;
+    }
+
+    .timer-display {
+        font-size: 1.8rem;
+    }
+
+    .new-game-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+}
+
+/* 滾動條樣式 */
+.history-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: var(--light-yellow);
+    border-radius: 4px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: var(--maple-orange);
+    border-radius: 4px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover {
+    background: var(--maple-red);
+}
+
