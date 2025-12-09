@@ -1,21 +1,21 @@
-/* 1A2B 猜數字遊戲樣式 - 日本秋天楓葉色調 */
+/* 1A2B 猜數字遊戲樣式 - 冬日雪花主題 */
 
 :root {
-    /* 楓葉色調 */
-    --maple-red: #D4543C;
-    --maple-orange: #F2A74B;
-    --deep-brown: #8B4513;
-    --light-yellow: #F4E4C1;
-    --bg-cream: #FFF8F0;
+    /* 冬日色調 */
+    --ice-blue: #4A90E2;
+    --light-blue: #7CB8E8;
+    --deep-blue: #2C5F8D;
+    --snow-white: #F0F8FF;
+    --bg-ice: #E8F4F8;
     
     /* A/B 顯示顏色 */
-    --color-a: #D4543C;
-    --color-b: #F2A74B;
+    --color-a: #2C5F8D;
+    --color-b: #4A90E2;
     
     /* 其他顏色 */
-    --text-dark: #3E2723;
-    --border-color: #D7CCC8;
-    --shadow: rgba(139, 69, 19, 0.1);
+    --text-dark: #1A3A52;
+    --border-color: #B8D4E8;
+    --shadow: rgba(74, 144, 226, 0.15);
 }
 
 * {
@@ -27,18 +27,18 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
     background: 
-        /* 楓葉圖案層 */
-        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><g opacity="0.08"><path d="M100 40 L105 60 L120 50 L110 70 L130 75 L110 80 L115 100 L100 85 L85 100 L90 80 L70 75 L90 70 L80 50 L95 60 Z" fill="%23D4543C"/><path d="M50 120 L53 133 L63 126 L57 140 L70 143 L57 147 L60 160 L50 150 L40 160 L43 147 L30 143 L43 140 L37 126 L47 133 Z" fill="%23F2A74B"/><path d="M150 150 L153 163 L163 156 L157 170 L170 173 L157 177 L160 190 L150 180 L140 190 L143 177 L130 173 L143 170 L137 156 L147 163 Z" fill="%23D4543C" opacity="0.7"/></g></svg>') repeat,
+        /* 雪花圖案層 */
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><g opacity="0.1"><g transform="translate(100,50)"><line x1="0" y1="-15" x2="0" y2="15" stroke="%234A90E2" stroke-width="2"/><line x1="-13" y1="-7.5" x2="13" y2="7.5" stroke="%234A90E2" stroke-width="2"/><line x1="-13" y1="7.5" x2="13" y2="-7.5" stroke="%234A90E2" stroke-width="2"/><circle cx="0" cy="-15" r="2" fill="%234A90E2"/><circle cx="0" cy="15" r="2" fill="%234A90E2"/><circle cx="-13" cy="-7.5" r="2" fill="%234A90E2"/><circle cx="13" cy="-7.5" r="2" fill="%234A90E2"/><circle cx="-13" cy="7.5" r="2" fill="%234A90E2"/><circle cx="13" cy="7.5" r="2" fill="%234A90E2"/></g><g transform="translate(50,130)"><line x1="0" y1="-12" x2="0" y2="12" stroke="%237CB8E8" stroke-width="1.5"/><line x1="-10" y1="-6" x2="10" y2="6" stroke="%237CB8E8" stroke-width="1.5"/><line x1="-10" y1="6" x2="10" y2="-6" stroke="%237CB8E8" stroke-width="1.5"/><circle cx="0" cy="-12" r="1.5" fill="%237CB8E8"/><circle cx="0" cy="12" r="1.5" fill="%237CB8E8"/></g><g transform="translate(150,160)"><line x1="0" y1="-10" x2="0" y2="10" stroke="%234A90E2" stroke-width="1.5"/><line x1="-8.5" y1="-5" x2="8.5" y2="5" stroke="%234A90E2" stroke-width="1.5"/><line x1="-8.5" y1="5" x2="8.5" y2="-5" stroke="%234A90E2" stroke-width="1.5"/><circle cx="0" cy="-10" r="1.5" fill="%234A90E2"/><circle cx="0" cy="10" r="1.5" fill="%234A90E2"/></g></g></svg>') repeat,
         /* 漸層背景層 */
-        linear-gradient(135deg, var(--bg-cream) 0%, var(--light-yellow) 100%);
+        linear-gradient(135deg, var(--snow-white) 0%, var(--bg-ice) 100%);
     min-height: 100vh;
     padding: 20px;
     color: var(--text-dark);
     background-attachment: fixed;
-    animation: floatMaple 60s ease-in-out infinite;
+    animation: floatSnow 60s ease-in-out infinite;
 }
 
-@keyframes floatMaple {
+@keyframes floatSnow {
     0%, 100% {
         background-position: 0 0, 0 0;
     }
@@ -61,18 +61,18 @@ body {
     text-align: center;
     margin-bottom: 30px;
     padding-bottom: 20px;
-    border-bottom: 3px solid var(--maple-orange);
+    border-bottom: 3px solid var(--light-blue);
 }
 
 .game-header h1 {
     font-size: 2.5rem;
-    color: var(--maple-red);
+    color: var(--ice-blue);
     margin-bottom: 10px;
     text-shadow: 2px 2px 4px var(--shadow);
 }
 
 .game-description {
-    color: var(--deep-brown);
+    color: var(--deep-blue);
     font-size: 1rem;
 }
 
@@ -85,15 +85,15 @@ body {
 }
 
 .info-box {
-    background: var(--light-yellow);
+    background: var(--snow-white);
     padding: 20px;
     border-radius: 15px;
-    border: 2px solid var(--maple-orange);
+    border: 2px solid var(--light-blue);
 }
 
 .info-box h3 {
     font-size: 1.1rem;
-    color: var(--deep-brown);
+    color: var(--deep-blue);
     margin-bottom: 15px;
     text-align: center;
 }
@@ -101,7 +101,7 @@ body {
 .timer-display {
     font-size: 2.5rem;
     font-weight: bold;
-    color: var(--maple-red);
+    color: var(--ice-blue);
     text-align: center;
     font-family: 'Courier New', monospace;
 }
@@ -114,12 +114,12 @@ body {
 }
 
 .score-label {
-    color: var(--deep-brown);
+    color: var(--deep-blue);
 }
 
 .score-value {
     font-weight: bold;
-    color: var(--maple-red);
+    color: var(--ice-blue);
 }
 
 /* 輸入區 */
@@ -139,18 +139,18 @@ body {
     height: 80px;
     font-size: 2.5rem;
     text-align: center;
-    border: 3px solid var(--maple-orange);
+    border: 3px solid var(--light-blue);
     border-radius: 12px;
     background: white;
-    color: var(--maple-red);
+    color: var(--ice-blue);
     font-weight: bold;
     transition: all 0.3s ease;
     outline: none;
 }
 
 .digit-input:focus {
-    border-color: var(--maple-red);
-    box-shadow: 0 0 0 3px rgba(212, 84, 60, 0.2);
+    border-color: var(--ice-blue);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
     transform: scale(1.05);
 }
 
@@ -161,7 +161,7 @@ body {
 
 .input-hint {
     text-align: center;
-    color: var(--deep-brown);
+    color: var(--deep-blue);
     font-size: 0.9rem;
     margin-top: 10px;
 }
@@ -182,13 +182,13 @@ body {
 
 .history-section h3 {
     font-size: 1.3rem;
-    color: var(--maple-red);
+    color: var(--ice-blue);
     margin-bottom: 15px;
     text-align: center;
 }
 
 .history-list {
-    background: var(--bg-cream);
+    background: var(--bg-ice);
     border-radius: 12px;
     padding: 15px;
     max-height: 300px;
@@ -197,7 +197,7 @@ body {
 
 .history-empty {
     text-align: center;
-    color: var(--deep-brown);
+    color: var(--deep-blue);
     opacity: 0.6;
     padding: 20px;
 }
@@ -210,7 +210,7 @@ body {
     margin-bottom: 10px;
     background: white;
     border-radius: 8px;
-    border-left: 4px solid var(--maple-orange);
+    border-left: 4px solid var(--light-blue);
     box-shadow: 0 2px 5px var(--shadow);
 }
 
@@ -221,7 +221,7 @@ body {
 .history-guess {
     font-size: 1.2rem;
     font-weight: bold;
-    color: var(--deep-brown);
+    color: var(--deep-blue);
     letter-spacing: 3px;
 }
 
@@ -247,7 +247,7 @@ body {
 }
 
 .new-game-btn {
-    background: var(--maple-red);
+    background: var(--ice-blue);
     color: white;
     border: none;
     padding: 15px 40px;
@@ -256,13 +256,13 @@ body {
     border-radius: 50px;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(212, 84, 60, 0.3);
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
 }
 
 .new-game-btn:hover {
-    background: var(--deep-brown);
+    background: var(--deep-blue);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(212, 84, 60, 0.4);
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
 }
 
 .new-game-btn:active {
@@ -296,9 +296,9 @@ body {
 
 .game-message.info {
     display: block;
-    background: linear-gradient(135deg, var(--light-yellow), var(--maple-orange));
-    color: var(--deep-brown);
-    border: 2px solid var(--maple-red);
+    background: linear-gradient(135deg, var(--snow-white), var(--light-blue));
+    color: var(--deep-blue);
+    border: 2px solid var(--ice-blue);
 }
 
 /* 響應式設計 */
@@ -370,16 +370,16 @@ body {
 }
 
 .history-list::-webkit-scrollbar-track {
-    background: var(--light-yellow);
+    background: var(--snow-white);
     border-radius: 4px;
 }
 
 .history-list::-webkit-scrollbar-thumb {
-    background: var(--maple-orange);
+    background: var(--light-blue);
     border-radius: 4px;
 }
 
 .history-list::-webkit-scrollbar-thumb:hover {
-    background: var(--maple-red);
+    background: var(--ice-blue);
 }
 
